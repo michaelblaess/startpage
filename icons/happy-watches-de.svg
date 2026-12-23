@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Happy Watches">
+  <!-- Dieselben drei Punkte wie im Seitenkopf. Dunkler Grund, damit das Symbol
+       in hellen und dunklen Browserleisten steht. -->
+  <rect width="64" height="64" rx="14" fill="#14140F"/>
+  <circle cx="17" cy="32" r="8.5" fill="#A81C46"/>
+  <circle cx="32" cy="32" r="8.5" fill="#2F5FD0"/>
+  <circle cx="47" cy="32" r="8.5" fill="#C08A2E"/>
+</svg>

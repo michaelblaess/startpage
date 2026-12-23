@@ -1,0 +1,104 @@
+:root {
+  --bg: #12161b; --bg-glow: #1b232c; --tile: #1a2028; --tile-hover: #222a34;
+  --line: #2a333e; --text: #e6e9ed; --muted: #8a96a3; --focus: #f2c46d;
+  --blau: #3fa7d6; --rot: #d65a4a; --gruen: #4bb37a; --orange: #e8a33d;
+  --tuerkis: #3dbfb0; --gelb: #e3c440; --limette: #9cc93f; --grau: #9aa5b1;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #eef1f4; --bg-glow: #ffffff; --tile: #ffffff; --tile-hover: #f6f8fa;
+    --line: #d5dbe1; --text: #1b2128; --muted: #5c6874; --focus: #b8741a;
+    --blau: #1f7fae; --rot: #b23a2b; --gruen: #23824f; --orange: #b8741a;
+    --tuerkis: #17867a; --gelb: #957c06; --limette: #5b8417; --grau: #5c6874;
+  }
+}
+.c-blau { --group: var(--blau); }
+.c-rot { --group: var(--rot); }
+.c-gruen { --group: var(--gruen); }
+.c-orange { --group: var(--orange); }
+.c-tuerkis { --group: var(--tuerkis); }
+.c-gelb { --group: var(--gelb); }
+.c-limette { --group: var(--limette); }
+.c-grau { --group: var(--grau); }
+
+* { box-sizing: border-box; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg) radial-gradient(1200px 600px at 50% -200px, var(--bg-glow), var(--bg)) no-repeat;
+  color: var(--text);
+  font: 15px/1.4 "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+main { max-width: 1320px; margin: 0 auto; padding: 32px 24px 48px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+header { margin-bottom: 20px; text-align: center; }
+#clock { font-size: 56px; font-weight: 300; line-height: 1.2; font-variant-numeric: tabular-nums; }
+#date { color: var(--muted); font-size: 16px; }
+
+.search {
+  display: flex;
+  max-width: 640px;
+  margin: 0 auto 32px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--tile);
+}
+.search:focus-within { border-color: var(--focus); }
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 22px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.search input::placeholder { color: var(--muted); opacity: 1; }
+.search button { padding: 0 22px; border: 0; background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
+.search button:hover { color: var(--text); }
+
+section { margin-bottom: 26px; }
+h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 17px; font-weight: 600; }
+h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--group); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--tile);
+  color: inherit;
+  text-decoration: none;
+}
+.tile:hover { border-color: var(--group); background: var(--tile-hover); }
+/* Heller Grund in beiden Farbschemata, sonst verschwinden schwarze Logos im Dunkeln */
+.logo { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: #f4f6f8; }
+.logo img { width: 28px; height: 28px; object-fit: contain; }
+.letter { background: var(--group); color: #12161b; font-size: 20px; font-weight: 700; }
+.label { min-width: 0; }
+.name, .host { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.name { font-weight: 600; }
+.host { color: var(--muted); font-size: 12.5px; }
+
+footer { margin-top: 36px; color: var(--muted); font-size: 12.5px; text-align: center; }
+footer p { margin: 4px 0; }
+kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; font: inherit; }
+
+@media (max-width: 560px) {
+  main { padding: 20px 14px 32px; }
+  #clock { font-size: 44px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tile { gap: 9px; padding: 9px; }
+  .logo { width: 34px; height: 34px; }
+  .logo img { width: 24px; height: 24px; }
+  .host { display: none; }
+  .name { font-size: 14px; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
+}
+@media (hover: none) { .hint { display: none; } }
